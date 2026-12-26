@@ -129,7 +129,7 @@ module CFPropertyList
   #  cftypes = CFPropertyList.guess(x,:convert_unknown_to_string => true,:converter_method => :to_hash, :converter_with_opts => true)
   def guess(object, options = {})
     case object
-    when Fixnum, Integer       then CFInteger.new(object)
+    when Integer               then CFInteger.new(object)
     when UidFixnum             then CFUid.new(object)
     when Float                 then CFReal.new(object)
     when TrueClass, FalseClass then CFBoolean.new(object)
@@ -390,7 +390,7 @@ module CFPropertyList
         raise CFFormatError.new("Format #{format} not supported, use List::FORMAT_BINARY or List::FORMAT_XML")
       end
 
-      if(!File.exists?(file)) then
+      if(!File.exist?(file)) then
         raise IOError.new("File #{file} not writable!") unless File.writable?(File.dirname(file))
       elsif(!File.writable?(file)) then
         raise IOError.new("File #{file} not writable!")

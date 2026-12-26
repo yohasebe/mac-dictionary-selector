@@ -6,7 +6,7 @@
 
 ---
 
-* [Alfred](https://www.alfredapp.com) v2 or above
+* [Alfred](https://www.alfredapp.com) 5 or later
 * Alfred [Powerpack](https://www.alfredapp.com/powerpack/)
 
 ### Download
@@ -25,7 +25,7 @@
 
 ---
 
-On macOS Sierra and High Sierra, the dictionary data for the _dictionary.app_ are in the optimized storage and installed on demand. You need to setup dictionaries on the preference pane of the _dictionary.app_ before using Mac Dictionary Selector.
+macOS installs dictionary data on demand. Select the dictionaries to use in the settings of _dictionary.app_ before using Mac Dictionary Selector.
 
 ### Usage
 

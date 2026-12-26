@@ -21,7 +21,7 @@ module CFPropertyList
   # UidFixnum is intended to distinguish between a Ruby Fixnum
   # instance that should be converted to a CFInteger/CFReal type and a
   # Ruby Fixnum instance that should be converted to a CFUid type.
-  class UidFixnum < Fixnum
+  class UidFixnum < Integer
   end
 
   # This class defines the base class for all CFType classes

@@ -1,6 +1,7 @@
 #!/usr/bin/env ruby
 # -*- coding: utf-8 -*-
 
+require 'erb'
 require 'yaml'
 
 module AlfredFeedback
@@ -40,13 +41,17 @@ module AlfredFeedback
 			return path.join(" #{@@SEPARATOR} ") + " #{@@SEPARATOR} "
 		end
 
+		def escape(value)
+			ERB::Util.html_escape(value.to_s)
+		end
+
 		def to_xml
-			o = "  <item uid=\"#@uid\" arg=\"#@arg\""
+			o = "  <item uid=\"#{escape(@uid)}\" arg=\"#{escape(@arg)}\""
 			o+= " valid=\"no\"" if !@valid
-			o+= " autocomplete=\"#{@autocomplete}\"" if !@autocomplete.nil?
+			o+= " autocomplete=\"#{escape(@autocomplete)}\"" if !@autocomplete.nil?
 			o+= ">\n"
-			o+= "    <title>#{@title}</title>\n"
-			o+= "    <subtitle>#{@subtitle}</subtitle>\n"
+			o+= "    <title>#{escape(@title)}</title>\n"
+			o+= "    <subtitle>#{escape(@subtitle)}</subtitle>\n"
 			o+= "    <icon"
 			o+= " type=\"#{@icontype}\"" if !@icontype.nil?
 			o+= ">#{@icon}</icon>\n"
@@ -147,7 +152,7 @@ module AlfredFeedback
 		def to_xml
 			filter_results   if @autofilter
       # build_completion
-      query = Feedback.get_query
+      query = ARGV.join(" ")
       add_item("No results", :subtitle => 'for "' + query + '"', :valid => false) if @items.empty? && query.size > 1
       # if @items.size > $MAX_ITEM_SIZE
       #   @items = []
@@ -211,7 +216,7 @@ module AlfredFeedback
 	def self.save_cache cache
 		return false if cache.nil?
     begin
-  		`mkdir -p "#{cache_directory}"` unless File.exists? cache_directory
+  		`mkdir -p "#{cache_directory}"` unless File.exist? cache_directory
 	  	File.open("#{cache_directory}/cache", "w"){ |f| f.write cache.to_yaml }
     rescue
       return false
